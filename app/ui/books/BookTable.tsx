@@ -70,7 +70,7 @@ export default function BookTable({ books, isFinished = false }: Props) {
             return (
               <tr
                 key={`ad-${index}`}
-                className={`max-h-14 border-b bg-white dark:border-gray-700 dark:bg-gray-800`}
+                className={`max-h-14 border-b bg-white dark:border-gray-700 dark:bg-brand-card`}
               >
                 <td
                   scope="row"
@@ -90,7 +90,7 @@ export default function BookTable({ books, isFinished = false }: Props) {
               <tr
                 key={book.slug}
                 onClick={isFinished ? () => push(bookUrl) : undefined}
-                className={`max-h-14 border-b bg-white dark:border-gray-700 dark:bg-gray-800 ${
+                className={`max-h-14 border-b bg-white dark:border-gray-700 dark:bg-brand-card ${
                   isFinished &&
                   'hover:cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-600'
                 }`}
@@ -108,7 +108,7 @@ export default function BookTable({ books, isFinished = false }: Props) {
                   {isFinished ? (
                     <Link
                       href={bookUrl}
-                      className="max-w-xs truncate font-medium text-gray-900 hover:text-blue-600 dark:text-white dark:hover:text-blue-400"
+                      className="max-w-xs truncate font-medium text-gray-900 hover:text-brand-link dark:text-white dark:hover:text-brand-link"
                     >
                       {book.title}
                     </Link>
@@ -137,7 +137,7 @@ export default function BookTable({ books, isFinished = false }: Props) {
                     className="inline-block"
                     aria-label={`${book.title} ${dictionary.books.openExternalLink}`}
                   >
-                    <LinkIcon className="h-5 w-5 hover:cursor-pointer hover:text-blue-500" />
+                    <LinkIcon className="h-5 w-5 hover:cursor-pointer hover:text-brand-link" />
                   </a>
                 </td>
               </tr>

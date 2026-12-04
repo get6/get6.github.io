@@ -84,7 +84,7 @@ export default function BookBottomSheet({ book, onClose }: Props) {
         aria-hidden="true"
       />
 
-      <div className="relative z-10 flex max-h-[85vh] w-full max-w-2xl flex-col border border-black bg-white shadow-xl dark:border-white dark:bg-gray-900 sm:max-h-[80vh]">
+      <div className="relative z-10 flex max-h-[85vh] w-full max-w-2xl flex-col border border-black bg-white shadow-xl dark:border-white dark:bg-brand-card sm:max-h-[80vh]">
         <div className="flex shrink-0 items-start gap-4 border-b border-black p-4 dark:border-white">
           <img
             src={book.cover_image}

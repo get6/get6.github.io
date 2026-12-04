@@ -1,6 +1,29 @@
 @import 'tailwindcss';
 @config '../tailwind.config.ts';
 
+@theme inline {
+  --color-brand-link: var(--brand-link);
+  --color-brand-canvas: var(--brand-canvas);
+  --color-brand-card: var(--brand-card);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-strong: #0869c5;
+  --color-brand-tag: #edfbff;
+}
+
+:root {
+  --brand-link: #0869c5;
+  --brand-canvas: #f1f3fd;
+  --brand-card: #ffffff;
+  --brand-ink: #1f1f1d;
+}
+
+.dark {
+  --brand-link: #1ebbff;
+  --brand-canvas: #181c23;
+  --brand-card: #262a31;
+  --brand-ink: #ffffff;
+}
+
 html {
   scroll-behavior: smooth;
 }

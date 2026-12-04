@@ -18,7 +18,7 @@ export default function NotFoundScreen() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-white dark:bg-gray-900">
+    <div className="flex min-h-screen flex-col items-center justify-center bg-white dark:bg-brand-card">
       <div className="text-center">
         <h1 className="mb-4 text-6xl font-bold text-gray-900 dark:text-white">
           {dictionary.error.notFoundTitle}
@@ -31,7 +31,7 @@ export default function NotFoundScreen() {
         </p>
         <button
           onClick={handleGoHome}
-          className="inline-block rounded-lg bg-blue-600 px-6 py-3 text-white transition-colors hover:bg-blue-700 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:outline-none dark:bg-blue-700 dark:hover:bg-blue-600"
+          className="inline-block rounded-lg bg-brand-strong px-6 py-3 text-white transition-colors hover:bg-brand-strong focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:outline-none dark:bg-brand-strong dark:hover:bg-brand-strong"
         >
           {dictionary.error.goHome}
         </button>

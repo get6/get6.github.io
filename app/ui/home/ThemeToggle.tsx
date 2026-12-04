@@ -68,7 +68,7 @@ export default function ThemeToggle() {
       className="p-1 transition-transform duration-150 hover:scale-110 active:scale-95"
     >
       {currentTheme === 'dark' ? (
-        <MoonIcon className="h-6 w-6 text-white hover:text-blue-300" />
+        <MoonIcon className="h-6 w-6 text-white hover:text-brand-link" />
       ) : (
         <SunIcon className="h-6 w-6 text-gray-900 hover:text-yellow-500 dark:text-white dark:hover:text-yellow-500" />
       )}

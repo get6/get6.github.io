@@ -25,6 +25,8 @@ import {
 } from '@/app/lib/content'
 import LocaleSuggestion from '@/app/ui/LocaleSuggestion'
 import { Metadata } from 'next'
+import Link from 'next/link'
+import { blog_author } from '@/app/lib/definitions'
 
 export const generateStaticParams = async () => {
   // Generate params for ko posts under each locale (fallback)
@@ -58,6 +60,7 @@ export const generateMetadata = async ({
     image: getOGImage(post.body.raw),
     url: localePath(`/posts/${post.slug}`, locale),
     type: 'article',
+    author: blog_author.name,
     publishedTime: post.date,
     modifiedTime: post.date,
     tags: post.tags,
@@ -90,14 +93,13 @@ export default async function LocalePost({
   const { date, title, body, tags, toc, hasMath } = post
 
   return (
-    <div className="min-h-screen min-w-0 overflow-x-clip bg-white dark:bg-gray-900">
+    <div className="min-h-screen min-w-0 overflow-x-clip bg-white dark:bg-brand-card">
       {hasMath && <KatexStyles />}
       <ScrollToTop />
       <BlogPostStructuredData
         title={title}
         description={getDescription(post, 160)}
         datePublished={date}
-        author={dictionary.meta.blogName}
         url={localePath(`/posts/${post.slug}`, locale)}
         image={getOGImage(body.raw)}
         tags={tags}
@@ -114,7 +116,12 @@ export default async function LocalePost({
               {title}
             </h1>
             <div className="prose flex w-full items-center justify-between">
-              <PostDate post={post} isDetail locale={locale as AllLocale} />
+              <div className="flex items-center gap-3">
+                <PostDate post={post} isDetail locale={locale as AllLocale} />
+                <Link className="not-prose text-brand-link" href="/about">
+                  {blog_author.name}
+                </Link>
+              </div>
               <ToastPostal />
             </div>
             <div className="flex w-full flex-col items-center">

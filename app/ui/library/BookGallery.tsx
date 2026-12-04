@@ -50,7 +50,7 @@ export default function BookGallery({ books }: Props) {
               target="_blank"
               rel="noopener noreferrer"
               onClick={handleClick(book)}
-              className="flex flex-col overflow-hidden border border-black bg-white transition-colors hover:bg-gray-50 dark:border-white dark:bg-gray-900 dark:hover:bg-gray-800"
+              className="flex flex-col overflow-hidden border border-black bg-white transition-colors hover:bg-gray-50 dark:border-white dark:bg-brand-card dark:hover:bg-gray-800"
               aria-label={book.title}
             >
               <div className="relative aspect-[2/3] w-full overflow-hidden">

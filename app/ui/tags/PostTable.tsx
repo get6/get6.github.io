@@ -44,7 +44,7 @@ export default function PostTable({ posts, labels }: Props) {
             {index > 0 && index % ad_per_content === 0 ? (
               <tr
                 data-ad-slot
-                className="max-h-14 border-b bg-white dark:border-gray-700 dark:bg-gray-800"
+                className="max-h-14 border-b bg-white dark:border-gray-700 dark:bg-brand-card"
               >
                 <td
                   colSpan={heads.length}
@@ -57,7 +57,7 @@ export default function PostTable({ posts, labels }: Props) {
             <tr
               data-post-row
               data-tags={post.tags.join(TAG_SEPARATOR)}
-              className="border-b bg-white hover:cursor-pointer hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-800 dark:hover:bg-gray-600"
+              className="border-b bg-white hover:cursor-pointer hover:bg-gray-50 dark:border-gray-700 dark:bg-brand-card dark:hover:bg-gray-600"
             >
               {/*
                 셀마다 링크를 둔다. tr에 position:relative를 주면 명세상 포함 블록이
@@ -71,7 +71,7 @@ export default function PostTable({ posts, labels }: Props) {
                 <Link
                   href={post.url}
                   prefetch={false}
-                  className="block px-6 py-4 hover:text-blue-600 dark:hover:text-blue-400"
+                  className="block px-6 py-4 hover:text-brand-link dark:hover:text-brand-link"
                 >
                   {post.title}
                 </Link>
