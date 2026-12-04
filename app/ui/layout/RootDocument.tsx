@@ -34,7 +34,7 @@ export default function RootDocument({ locale, dictionary, children }: Props) {
         />
         <AdSense />
       </head>
-      <body className={`${inter.className} bg-slate-50 dark:bg-gray-900`}>
+      <body className={`${inter.className} bg-brand-canvas text-brand-ink`}>
         <Providers dictionary={dictionary} locale={locale}>
           <WebVitals />
           <header>

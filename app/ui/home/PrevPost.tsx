@@ -22,7 +22,7 @@ export default function PrevPost({
     <article
       data-post-card
       data-search={postSearchText(post)}
-      className="card-hover relative flex h-[140px] w-full overflow-hidden border border-black bg-white hover:cursor-pointer dark:border-white dark:bg-gray-900 lg:h-[205px] lg:w-[520px]"
+      className="card-hover relative flex h-[140px] w-full overflow-hidden border border-black bg-white hover:cursor-pointer dark:border-white dark:bg-brand-card lg:h-[205px] lg:w-[520px]"
     >
       <div className="flex min-w-[120px] border-r border-black dark:border-white lg:min-w-[164px]">
         <div className="relative w-full">

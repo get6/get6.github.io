@@ -21,6 +21,8 @@ import DetailScreen from '@/app/ui/layout/DetailScreen'
 import LocaleSuggestion from '@/app/ui/LocaleSuggestion'
 import { getPostsByLocale } from '@/app/lib/content'
 import { Metadata } from 'next'
+import Link from 'next/link'
+import { blog_author } from '@/app/lib/definitions'
 
 export const generateStaticParams = async () =>
   getPostsByLocale('ko').map((post) => ({ slug: post.slug }))
@@ -46,6 +48,7 @@ export const generateMetadata = async ({
     image: getOGImage(post.body.raw),
     url: `/posts/${post.slug}`,
     type: 'article',
+    author: blog_author.name,
     publishedTime: post.date,
     modifiedTime: post.date,
     tags: post.tags,
@@ -73,14 +76,13 @@ export default async function Post({
   const availableTranslations = getPostTranslations(slug, 'ko')
 
   return (
-    <div className="min-h-screen min-w-0 overflow-x-clip bg-white dark:bg-gray-900">
+    <div className="min-h-screen min-w-0 overflow-x-clip bg-white dark:bg-brand-card">
       {hasMath && <KatexStyles />}
       <ScrollToTop />
       <BlogPostStructuredData
         title={title}
         description={getDescription(post, 160)}
         datePublished={date}
-        author={dictionary.meta.blogName}
         url={`/posts/${post.slug}`}
         image={getOGImage(body.raw)}
         tags={tags}
@@ -96,7 +98,12 @@ export default async function Post({
               {title}
             </h1>
             <div className="prose flex w-full items-center justify-between">
-              <PostDate post={post} isDetail />
+              <div className="flex items-center gap-3">
+                <PostDate post={post} isDetail />
+                <Link className="not-prose text-brand-link" href="/about">
+                  {blog_author.name}
+                </Link>
+              </div>
               <ToastPostal />
             </div>
             <div className="flex w-full flex-col items-center">

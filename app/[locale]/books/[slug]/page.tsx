@@ -121,7 +121,7 @@ export default async function LocaleBook({
         />
       )}
       <div
-        className={`min-h-screen bg-white dark:bg-gray-900 flex justify-center ${toc ? '2xl:justify-between 2xl:gap-12' : '2xl:justify-center'}`}
+        className={`min-h-screen bg-white dark:bg-brand-card flex justify-center ${toc ? '2xl:justify-between 2xl:gap-12' : '2xl:justify-center'}`}
       >
         {toc && <AsideHelper headers={toc} />}
         <DetailScreen>
@@ -201,7 +201,7 @@ export default async function LocaleBook({
                 </div>
                 <Link
                   href={book_url}
-                  className="flex shrink-0 items-center gap-1 pt-2 text-xs text-blue-500 dark:text-blue-400"
+                  className="flex shrink-0 items-center gap-1 pt-2 text-xs text-brand-link dark:text-brand-link"
                 >
                   {dictionary.books.viewOnYes24}
                   <ArrowUpRightIcon className="h-3 w-3" />

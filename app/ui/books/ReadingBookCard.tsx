@@ -13,7 +13,7 @@ export default function ReadingBookCard({ book }: Props) {
 
   return (
     <Link
-      className="flex w-[250px] flex-col border border-black bg-white hover:cursor-pointer dark:border-white dark:bg-gray-900"
+      className="flex w-[250px] flex-col border border-black bg-white hover:cursor-pointer dark:border-white dark:bg-brand-card"
       href={book.url}
     >
       <div className="relative h-[370px] w-full border-b border-black dark:border-white">

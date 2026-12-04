@@ -60,9 +60,9 @@ export default function Navbar() {
           >
             <Link
               href={menu.href}
-              className={`text-center text-sm font-thin hover:cursor-pointer hover:text-blue-600 dark:hover:text-blue-300 ${
+              className={`text-center text-sm font-thin hover:cursor-pointer hover:text-brand-link dark:hover:text-brand-link ${
                 pathname === menu.href &&
-                'font-normal text-blue-600 underline underline-offset-4 dark:text-blue-300 dark:underline dark:underline-offset-4'
+                'font-normal text-brand-link underline underline-offset-4 dark:text-brand-link dark:underline dark:underline-offset-4'
               }`}
             >
               {menu.name}
@@ -74,7 +74,7 @@ export default function Navbar() {
         <LanguageSwitcher />
         <ThemeToggle />
         <a href="https://ittae.com/" target="_blank" rel="noopener noreferrer">
-          <HashtagIcon className="h-5 w-5 text-gray-900 hover:cursor-pointer hover:text-blue-700 dark:text-white dark:hover:text-blue-500" />
+          <HashtagIcon className="h-5 w-5 text-gray-900 hover:cursor-pointer hover:text-brand-link dark:text-white dark:hover:text-brand-link" />
         </a>
       </div>
     </>
@@ -104,7 +104,7 @@ export default function Navbar() {
         className={`${isMenuOpen ? 'flex' : 'hidden'} absolute left-2 top-10 z-10 md:block`}
       >
         <div className="w-full items-center justify-between md:order-1 md:flex md:w-auto">
-          <ul className="mt-4 flex flex-col border border-black bg-white p-4 font-medium dark:border-white dark:bg-gray-900 md:mt-0 md:flex-row md:space-x-8 md:border-0 md:bg-white md:p-0 md:dark:bg-gray-900 rtl:space-x-reverse">
+          <ul className="mt-4 flex flex-col border border-black bg-white p-4 font-medium dark:border-white dark:bg-brand-card md:mt-0 md:flex-row md:space-x-8 md:border-0 md:bg-white md:p-0 md:dark:bg-brand-card rtl:space-x-reverse">
             {localizedMenus.map((menu) => (
               <li key={menu.href}>
                 <Link
@@ -112,10 +112,10 @@ export default function Navbar() {
                   onClick={toggleMenu}
                   className={` ${
                     pathname === menu.href &&
-                    'block rounded bg-blue-700 px-3 py-2 text-white md:bg-transparent md:p-0 md:text-blue-700 md:dark:text-blue-500'
+                    'block rounded bg-brand-strong px-3 py-2 text-white md:bg-transparent md:p-0 md:text-brand-link md:dark:text-brand-link'
                   } ${
                     pathname !== menu.href &&
-                    'block rounded px-3 py-2 text-gray-900 hover:bg-gray-100 dark:border-gray-700 dark:text-white dark:hover:bg-gray-700 dark:hover:text-white md:p-0 md:hover:bg-transparent md:hover:text-blue-700 md:dark:hover:bg-transparent md:dark:hover:text-blue-500'
+                    'block rounded px-3 py-2 text-gray-900 hover:bg-gray-100 dark:border-gray-700 dark:text-white dark:hover:bg-gray-700 dark:hover:text-white md:p-0 md:hover:bg-transparent md:hover:text-brand-link md:dark:hover:bg-transparent md:dark:hover:text-brand-link'
                   }`}
                 >
                   {menu.name}
@@ -145,7 +145,7 @@ export default function Navbar() {
   )
 
   return (
-    <nav className="bg-white dark:bg-gray-900">
+    <nav className="bg-white dark:bg-brand-card">
       <div className="hidden h-8 items-center justify-start divide-x divide-black border border-black dark:divide-white dark:border-white md:flex">
         {mdNavbar}
       </div>

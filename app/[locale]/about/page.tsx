@@ -36,7 +36,6 @@ export default async function LocaleAbout({
   return (
     <PageScreen>
       <PersonStructuredData
-        name={dictionary.about.personName}
         description={dictionary.about.personDescription}
         url={localePath('/about', locale)}
         jobTitle="Software Developer"
@@ -46,7 +45,7 @@ export default async function LocaleAbout({
         <PageTitle className="lg:hidden">{dictionary.about.title}</PageTitle>
 
         <div className="flex justify-center">
-          <section className="w-full border border-black bg-white shadow-2xl dark:border-white dark:bg-gray-900 lg:max-w-[888px]">
+          <section className="w-full border border-black bg-white shadow-2xl dark:border-white dark:bg-brand-card lg:max-w-[888px]">
             <MyCarousel />
 
             <div className="border-t border-black/10 px-5 py-8 dark:border-white/20 md:px-8 md:py-10">
@@ -61,7 +60,7 @@ export default async function LocaleAbout({
                       href="https://ittae.com/"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mx-1 font-semibold text-blue-600 underline underline-offset-2"
+                      className="mx-1 font-semibold text-brand-link underline underline-offset-2"
                     >
                       {dictionary.about.introService}
                     </Link>
@@ -77,14 +76,14 @@ export default async function LocaleAbout({
                   <p>{dictionary.about.body5}</p>
                 </article>
 
-                <div className="flex items-center justify-between gap-3 rounded-lg border border-gray-200 bg-gray-50 px-4 py-4 text-sm leading-7 text-gray-700 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300">
+                <div className="flex items-center justify-between gap-3 rounded-lg border border-gray-200 bg-gray-50 px-4 py-4 text-sm leading-7 text-gray-700 dark:border-gray-700 dark:bg-brand-card dark:text-gray-300">
                   <p>
                     {dictionary.about.linksPrefix}
                     <Link
                       href="https://linktr.ee/hwangitae/"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mx-1 font-semibold text-blue-600 underline underline-offset-2"
+                      className="mx-1 font-semibold text-brand-link underline underline-offset-2"
                     >
                       {dictionary.about.linksLinkText}
                     </Link>
@@ -96,7 +95,7 @@ export default async function LocaleAbout({
                     title="GitHub"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="shrink-0 rounded-md p-2 transition-transform duration-150 hover:scale-110 hover:text-blue-600 dark:hover:text-blue-400"
+                    className="shrink-0 rounded-md p-2 transition-transform duration-150 hover:scale-110 hover:text-brand-link dark:hover:text-brand-link"
                   >
                     <GithubIcon className="h-6 w-6" />
                   </Link>

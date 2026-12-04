@@ -16,7 +16,7 @@ export function Skeleton({ className = '', width, height }: SkeletonProps) {
 
 export function PostSkeleton() {
   return (
-    <div className="flex aspect-square h-[120px] w-full border border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-800 lg:h-[205px] lg:w-[520px]">
+    <div className="flex aspect-square h-[120px] w-full border border-gray-200 bg-white dark:border-gray-700 dark:bg-brand-card lg:h-[205px] lg:w-[520px]">
       <div className="min-w-[120px] border-r border-gray-200 dark:border-gray-700 lg:min-w-[164px]">
         <Skeleton className="h-full w-full" />
       </div>
@@ -35,7 +35,7 @@ export function PostSkeleton() {
 
 export function RecentPostSkeleton() {
   return (
-    <div className="aspect-square h-[517px] w-full border border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-800 lg:w-[343px]">
+    <div className="aspect-square h-[517px] w-full border border-gray-200 bg-white dark:border-gray-700 dark:bg-brand-card lg:w-[343px]">
       <Skeleton className="h-[343px] w-full border-b border-gray-200 dark:border-gray-700" />
       <div className="flex h-[174px] flex-col justify-center gap-4 px-6">
         <Skeleton height="14px" width="80px" />

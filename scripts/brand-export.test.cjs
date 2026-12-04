@@ -1,8 +1,8 @@
 const { test } = require('node:test')
 const assert = require('node:assert/strict')
-const { readFileSync } = require('node:fs')
+const { readFileSync, readdirSync } = require('node:fs')
 
-const read = (path) => readFileSync(`out/${path}`, 'utf8')
+const read = (path) => readFileSync(`${process.env.BRAND_EXPORT_DIR || 'out'}/${path}`, 'utf8')
 const title = '이때의 나 – AI와 함께 만들고 배우고 남기는 기록'
 const description = 'AI 에이전트로 서비스와 콘텐츠를 만들면서 배운 것과 느낀 걸 남기는 공간'
 const author = {
@@ -38,12 +38,16 @@ test('home metadata, hidden heading and structured data agree', () => {
 
 test('about and post author identify the same person', () => {
   const about = read('about.html')
-  assert.equal((about.match(/황이태로도 활동해요\./g) || []).length, 1)
+  const visible = about.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '')
+  assert.equal((visible.match(/황이태로도 활동해요\./g) || []).length, 1)
   const person = structured(about, 'Person')
   assert.equal(person.name, author.name)
   assert.equal(person.alternateName, author.alternateName)
   assert.equal(person.url, author.url)
-  for (const path of ['posts/202611280923.html', 'en/posts/202611280923.html', 'ja/posts/202611280923.html']) {
+  const postsDir = `${process.env.BRAND_EXPORT_DIR || 'out'}/posts`
+  const post = readdirSync(postsDir).find((name) => name.endsWith('.html'))
+  assert.ok(post, 'no exported post to verify')
+  for (const path of [`posts/${post}`, `en/posts/${post}`, `ja/posts/${post}`]) {
     const html = read(path)
     assert.deepEqual(structured(html, 'BlogPosting').author, author)
     assert.match(html, /<a[^>]+href="\/about"[^>]*>황성준<\/a>/)

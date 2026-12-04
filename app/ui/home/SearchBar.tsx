@@ -28,12 +28,12 @@ export default function SearchBar() {
   }, 350)
 
   return (
-    <div className="relative flex h-10 w-48 items-center overflow-hidden border border-black bg-white dark:border-white dark:bg-gray-900 lg:h-12 lg:w-80">
+    <div className="relative flex h-10 w-48 items-center overflow-hidden border border-black bg-white dark:border-white dark:bg-brand-card lg:h-12 lg:w-80">
       <div className="grid h-full w-12 place-items-center text-gray-400">
         <MagnifyingGlassIcon className="h-4 w-4" />
       </div>
       <input
-        className="peer h-full w-full bg-white pr-2 text-sm text-gray-700 outline-none dark:bg-gray-900"
+        className="peer h-full w-full bg-white pr-2 text-sm text-gray-700 outline-none dark:bg-brand-card"
         type="search"
         id="search"
         placeholder={dictionary.search.placeholder}

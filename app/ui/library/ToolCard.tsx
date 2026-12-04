@@ -10,9 +10,9 @@ export default function ToolCard({ tool }: Props) {
       href={tool.url}
       target="_blank"
       rel="noopener noreferrer"
-      className="flex flex-col overflow-hidden border border-black bg-white transition-colors hover:bg-gray-50 dark:border-white dark:bg-gray-900 dark:hover:bg-gray-800"
+      className="flex flex-col overflow-hidden border border-black bg-white transition-colors hover:bg-gray-50 dark:border-white dark:bg-brand-card dark:hover:bg-gray-800"
     >
-      <div className="relative flex aspect-square w-full items-center justify-center overflow-hidden border-b border-black bg-white p-8 dark:border-white dark:bg-gray-800">
+      <div className="relative flex aspect-square w-full items-center justify-center overflow-hidden border-b border-black bg-white p-8 dark:border-white dark:bg-brand-card">
         <img
           src={tool.image}
           alt={tool.name}

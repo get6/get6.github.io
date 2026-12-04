@@ -69,7 +69,7 @@ export default function ToastPostal() {
         onClick={handleShare}
         className={`p-1 transition-all duration-200 hover:scale-110 active:scale-95 ${
           copiedFlash
-            ? 'text-blue-600 dark:text-blue-400'
+            ? 'text-brand-link dark:text-brand-link'
             : 'text-black dark:text-white'
         }`}
       >
