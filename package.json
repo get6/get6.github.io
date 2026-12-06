@@ -94,7 +94,7 @@
       "flatted": ">=3.4.2",
       "ajv": "^6.14.0",
       "diff": "^4.0.4",
-      "minimatch": ">=11.0.1",
+      "minimatch": ">=11.0.10",
       "protobufjs": ">=8.6.6",
       "@grpc/grpc-js": ">=1.14.5",
       "toml": ">=4.1.2",
