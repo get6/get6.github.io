@@ -1,4 +1,4 @@
-import { BASE_URL, blog_name } from '@/app/lib/definitions'
+import { BASE_URL, blog_author, blog_name } from '@/app/lib/definitions'
 import { htmlLangMap } from '@/app/i18n/config'
 
 const toInLanguage = (locale?: string) => htmlLangMap[locale ?? 'ko'] ?? 'ko'
@@ -8,7 +8,6 @@ interface BlogPostingData {
   description: string
   datePublished: string
   dateModified?: string
-  author: string
   url: string
   image?: string
   tags?: string[]
@@ -27,7 +26,6 @@ export function BlogPostStructuredData({
   description,
   datePublished,
   dateModified,
-  author,
   url,
   image,
   tags,
@@ -40,10 +38,7 @@ export function BlogPostStructuredData({
     description,
     datePublished,
     dateModified: dateModified || datePublished,
-    author: {
-      '@type': 'Person',
-      name: author,
-    },
+    author: blog_author,
     publisher: {
       '@type': 'Organization',
       name: blog_name,
@@ -134,7 +129,6 @@ export function BookReviewStructuredData({
 }
 
 interface PersonData {
-  name: string
   description: string
   url: string
   jobTitle: string
@@ -142,7 +136,6 @@ interface PersonData {
 }
 
 export function PersonStructuredData({
-  name,
   description,
   url,
   jobTitle,
@@ -151,7 +144,8 @@ export function PersonStructuredData({
   const structuredData = {
     '@context': 'https://schema.org',
     '@type': 'Person',
-    name,
+    name: blog_author.name,
+    alternateName: blog_author.alternateName,
     description,
     url: `${BASE_URL}${url}`,
     jobTitle,
@@ -175,15 +169,12 @@ export function WebsiteStructuredData({
 }: WebsiteData) {
   const structuredData = {
     '@context': 'https://schema.org',
-    '@type': 'Website',
+    '@type': 'WebSite',
     name,
     description,
     url,
     inLanguage: toInLanguage(locale),
-    author: {
-      '@type': 'Person',
-      name: blog_name,
-    },
+    author: blog_author,
     potentialAction: {
       '@type': 'SearchAction',
       target: {

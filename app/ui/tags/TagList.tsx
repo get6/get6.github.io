@@ -30,7 +30,7 @@ export default function TagList({ tags, locale = 'ko' }: Props) {
   }, [tags])
 
   return (
-    <div className="flex flex-wrap gap-2 border border-black bg-white px-4 py-6 dark:border-white dark:bg-gray-900">
+    <div className="flex flex-wrap gap-2 border border-black bg-white px-4 py-6 dark:border-white dark:bg-brand-card">
       {mainTags.map((tag) => (
         <TagLink
           key={tag.name}
@@ -55,7 +55,7 @@ export default function TagList({ tags, locale = 'ko' }: Props) {
           <button
             type="button"
             onClick={() => setShowMore((prev) => !prev)}
-            className="rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-medium whitespace-nowrap text-blue-700 hover:cursor-pointer hover:bg-blue-100 lg:hidden dark:bg-blue-950 dark:text-blue-300 dark:hover:bg-blue-900"
+            className="rounded-full bg-brand-tag px-2.5 py-0.5 text-xs font-medium whitespace-nowrap text-brand-link hover:cursor-pointer hover:bg-brand-tag lg:hidden dark:bg-brand-card dark:text-brand-link dark:hover:bg-blue-900"
           >
             {showMore
               ? dictionary.common.collapse

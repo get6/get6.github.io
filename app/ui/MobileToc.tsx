@@ -29,7 +29,7 @@ export default function MobileToc({ headers }: Props) {
             }`}
           />
         </button>
-        <hr className="mt-3 h-1 w-10 border-0 bg-blue-600 dark:bg-blue-500" />
+        <hr className="mt-3 h-1 w-10 border-0 bg-brand-strong dark:bg-blue-500" />
         {isOpen && (
           <ul className="mt-4 flex flex-col gap-0.5">
             {headers.map((header, index) => {
@@ -45,8 +45,8 @@ export default function MobileToc({ headers }: Props) {
                     href={`#${header.id}`}
                     className={`block truncate rounded-md py-1 text-sm transition-colors ${padding} ${
                       isActive
-                        ? 'bg-gray-100 text-blue-600 dark:bg-gray-800 dark:text-blue-500'
-                        : 'text-gray-500 hover:text-blue-600 dark:text-gray-400 dark:hover:text-blue-500'
+                        ? 'bg-gray-100 text-brand-link dark:bg-brand-card dark:text-brand-link'
+                        : 'text-gray-500 hover:text-brand-link dark:text-gray-400 dark:hover:text-brand-link'
                     }`}
                     onClick={() => setActiveId(header.id)}
                   >

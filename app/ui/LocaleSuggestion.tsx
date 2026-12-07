@@ -54,7 +54,7 @@ export default function LocaleSuggestion({ availableTranslations }: Props) {
       <Link
         href={suggestedPath}
         onClick={() => setVisible(false)}
-        className="flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-4 py-3 text-sm text-gray-700 shadow-lg hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700"
+        className="flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-4 py-3 text-sm text-gray-700 shadow-lg hover:bg-gray-50 dark:border-gray-700 dark:bg-brand-card dark:text-gray-300 dark:hover:bg-gray-700"
       >
         {suggestedDict.common.switchTo}
       </Link>

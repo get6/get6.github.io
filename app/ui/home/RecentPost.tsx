@@ -18,7 +18,7 @@ export default function RecentPost({
   const normalizedSummary = summary.replace(/\s+/g, ' ').trim()
 
   return (
-    <article className="card-hover relative h-[517px] w-full border border-black bg-white hover:cursor-pointer dark:border-white dark:bg-gray-900 lg:h-[545px] lg:w-[343px]">
+    <article className="card-hover relative h-[517px] w-full border border-black bg-white hover:cursor-pointer dark:border-white dark:bg-brand-card lg:h-[545px] lg:w-[343px]">
       <div className="relative h-[343px] w-full border-b border-black dark:border-white">
         <Image
           className="object-cover object-top"

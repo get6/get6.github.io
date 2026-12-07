@@ -15,7 +15,7 @@ export default function ReadingBook({ book }: Props) {
 
   const lgBookCard = (
     <Link
-      className="flex h-[448px] w-[888px] flex-col gap-2 border border-black bg-white p-2 dark:border-white dark:bg-gray-900"
+      className="flex h-[448px] w-[888px] flex-col gap-2 border border-black bg-white p-2 dark:border-white dark:bg-brand-card"
       href={book.url}
     >
       <div className="relative h-full w-full">

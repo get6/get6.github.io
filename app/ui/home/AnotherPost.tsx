@@ -14,7 +14,7 @@ export default function AnotherPost({ post }: { post: Post }) {
 
   return (
     <div
-      className="flex h-[234px] max-h-full w-[270px] min-w-[270px] flex-col border border-black bg-white hover:cursor-pointer dark:border-white dark:bg-gray-900"
+      className="flex h-[234px] max-h-full w-[270px] min-w-[270px] flex-col border border-black bg-white hover:cursor-pointer dark:border-white dark:bg-brand-card"
       onClick={() => push(localeUrl)}
     >
       <div className="relative flex min-h-[162px] w-full border-b border-black dark:border-white">

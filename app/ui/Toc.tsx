@@ -88,7 +88,7 @@ export default function Toc({ headers }: Props) {
         <h2 className="mb-3 text-sm font-semibold leading-6 text-gray-700 dark:text-white">
           On this page
         </h2>
-        <hr className="mb-4 h-1 w-10 border-0 bg-blue-600 dark:bg-blue-500" />
+        <hr className="mb-4 h-1 w-10 border-0 bg-brand-strong dark:bg-blue-500" />
         <ul
           className="flex flex-col gap-0.5 overflow-y-auto"
           ref={headingsList}
@@ -106,8 +106,8 @@ export default function Toc({ headers }: Props) {
                   href={`#${header.id}`}
                   className={`block truncate rounded-md py-1 text-sm transition-colors ${padding} ${
                     isActive
-                      ? 'bg-gray-100 text-blue-600 dark:bg-gray-800 dark:text-blue-500'
-                      : 'text-gray-500 hover:text-blue-600 dark:text-gray-400 dark:hover:text-blue-500'
+                      ? 'bg-gray-100 text-brand-link dark:bg-brand-card dark:text-brand-link'
+                      : 'text-gray-500 hover:text-brand-link dark:text-gray-400 dark:hover:text-brand-link'
                   }`}
                 >
                   {header.title}
