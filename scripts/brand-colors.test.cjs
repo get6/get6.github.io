@@ -12,6 +12,7 @@ test('tag hover uses approved theme colors with AA contrast', () => {
   for (const file of components) {
     const source = read(file)
     assert.match(source, /hover:bg-brand-tag-hover/, file)
+    assert.match(source, /dark:hover:bg-brand-tag-hover/, file)
     assert.doesNotMatch(source, /(?:hover:)?bg-blue-\d+/, file)
   }
   const luminance = (hex) => {
@@ -29,7 +30,7 @@ test('tag hover uses approved theme colors with AA contrast', () => {
 
 test('selected tags remain visibly distinguishable', () => {
   assert.match(read('app/ui/Badge.tsx'), /name === param[\s\S]*?\? '[^']*underline/)
-  assert.match(read('app/ui/TagLink.tsx'), /data-\[active=true\]:underline/)
+  assert.match(read('app/ui/TagLink.tsx'), /data-\[active=true\]:underline(?:\s|$)/)
 })
 
 test('blue accents use the approved palette', () => {
