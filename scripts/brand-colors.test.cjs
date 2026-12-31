@@ -3,15 +3,35 @@ const assert = require('node:assert/strict')
 const { readFileSync } = require('node:fs')
 
 const read = (name) => readFileSync(name, 'utf8')
+const block = (css, selector) => {
+  const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  const match = css.match(new RegExp(`${escaped}\\s*\\{([^}]*)\\}`))
+  assert.ok(match, `missing ${selector}`)
+  return match[1]
+}
+const color = (css, property) => {
+  const match = css.match(new RegExp(`${property}:\\s*#([a-f\\d]{6})\\b`, 'i'))
+  assert.ok(match, `missing ${property}`)
+  return match[1].toLowerCase()
+}
 
 test('tag hover uses approved theme colors with AA contrast', () => {
   const css = read('app/globals.css')
-  assert.match(css, /--brand-tag-hover:\s*#d6f5ff/i)
-  assert.match(css, /--brand-tag-hover:\s*#353a42/i)
+  const light = block(css, ':root')
+  const dark = block(css, '.dark')
+  const lightLink = color(light, '--brand-link')
+  const darkLink = color(dark, '--brand-link')
+  const lightHover = color(light, '--brand-tag-hover')
+  const darkHover = color(dark, '--brand-tag-hover')
+  assert.equal(lightLink, '0869c5')
+  assert.equal(darkLink, '1ebbff')
+  assert.equal(lightHover, 'd6f5ff')
+  assert.equal(darkHover, '353a42')
+  assert.match(block(css, '@theme inline'), /--color-brand-tag-hover:\s*var\(--brand-tag-hover\)/)
   const components = ['app/ui/Badge.tsx', 'app/ui/TagLink.tsx', 'app/ui/tags/TagList.tsx']
   for (const file of components) {
     const source = read(file)
-    assert.match(source, /hover:bg-brand-tag-hover/, file)
+    assert.match(source, /(?:^|\s)hover:bg-brand-tag-hover(?:\s|$)/, file)
     assert.match(source, /dark:hover:bg-brand-tag-hover/, file)
     assert.doesNotMatch(source, /(?:hover:)?bg-blue-\d+/, file)
   }
@@ -24,8 +44,8 @@ test('tag hover uses approved theme colors with AA contrast', () => {
     const values = [luminance(a), luminance(b)].sort((x, y) => x - y)
     return (values[1] + 0.05) / (values[0] + 0.05)
   }
-  assert.ok(contrast('0869c5', 'd6f5ff') >= 4.5)
-  assert.ok(contrast('1ebbff', '353a42') >= 4.5)
+  assert.ok(contrast(lightLink, lightHover) >= 4.5)
+  assert.ok(contrast(darkLink, darkHover) >= 4.5)
 })
 
 test('selected tags remain visibly distinguishable', () => {
@@ -36,5 +56,9 @@ test('selected tags remain visibly distinguishable', () => {
 test('blue accents use the approved palette', () => {
   const files = ['app/ui/MobileToc.tsx', 'app/ui/Toc.tsx', 'app/ui/ProgressBar.tsx', 'app/ui/NotFoundScreen.tsx', 'app/ui/books/ReadingBook.tsx']
   for (const file of files) assert.doesNotMatch(read(file), /\b(?:bg|ring)-blue-\d+/, file)
+  for (const file of files.slice(0, 3)) assert.match(read(file), /\bbg-brand-link\b/, file)
+  assert.match(read('app/ui/NotFoundScreen.tsx'), /\bhover:bg-brand-strong-hover\b/)
+  assert.equal(color(block(read('app/globals.css'), '@theme inline'), '--color-brand-strong-hover'), '0d5a9b')
+  assert.match(read('app/ui/books/ReadingBook.tsx'), /\bbg-brand-tag\b/)
   assert.doesNotMatch(read('app/globals.css'), /#(?:bae6fd|bfdbfe|1d4ed8|0c4a6e|0141ff|3b82f6|8b5cf6)\b/i)
 })
