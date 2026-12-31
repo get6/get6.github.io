@@ -29,7 +29,7 @@ export default function MobileToc({ headers }: Props) {
             }`}
           />
         </button>
-        <hr className="mt-3 h-1 w-10 border-0 bg-brand-strong dark:bg-blue-500" />
+        <hr className="mt-3 h-1 w-10 border-0 bg-brand-link" />
         {isOpen && (
           <ul className="mt-4 flex flex-col gap-0.5">
             {headers.map((header, index) => {

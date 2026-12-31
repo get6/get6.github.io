@@ -20,11 +20,11 @@ export default function Badge({
 
   return (
     <span
-      className={`whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-medium text-brand-link hover:cursor-pointer hover:bg-brand-tag dark:text-brand-link dark:hover:bg-blue-900 ${
+      className={`whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-medium text-brand-link hover:cursor-pointer hover:bg-brand-tag-hover dark:text-brand-link dark:hover:bg-brand-tag-hover ${
         isLarge ? 'text-sm' : ''
       } ${
         name === param
-          ? 'bg-brand-tag dark:bg-brand-card'
+          ? 'bg-brand-tag underline underline-offset-4 dark:bg-brand-card'
           : 'bg-brand-tag dark:bg-brand-card'
       }`}
       onClick={onClick}

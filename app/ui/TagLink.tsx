@@ -23,7 +23,7 @@ export default function TagLink({ name, href, isLarge = false, count }: Props) {
         event.preventDefault()
         router.push(pathname, { scroll: false })
       }}
-      className={`whitespace-nowrap rounded-full bg-brand-tag px-2.5 py-0.5 text-xs font-medium text-brand-link hover:cursor-pointer hover:bg-brand-tag data-[active=true]:bg-brand-tag dark:bg-brand-card dark:text-brand-link dark:hover:bg-blue-900 data-[active=true]:dark:bg-brand-card ${
+      className={`whitespace-nowrap rounded-full bg-brand-tag px-2.5 py-0.5 text-xs font-medium text-brand-link hover:cursor-pointer hover:bg-brand-tag-hover data-[active=true]:bg-brand-tag data-[active=true]:underline data-[active=true]:underline-offset-4 dark:bg-brand-card dark:text-brand-link dark:hover:bg-brand-tag-hover data-[active=true]:dark:bg-brand-card ${
         isLarge ? 'text-sm' : ''
       }`}
     >
