@@ -7,7 +7,9 @@
   --color-brand-card: var(--brand-card);
   --color-brand-ink: var(--brand-ink);
   --color-brand-strong: #0869c5;
+  --color-brand-strong-hover: #0d5a9b;
   --color-brand-tag: #edfbff;
+  --color-brand-tag-hover: var(--brand-tag-hover);
 }
 
 :root {
@@ -15,6 +17,7 @@
   --brand-canvas: #f1f3fd;
   --brand-card: #ffffff;
   --brand-ink: #1f1f1d;
+  --brand-tag-hover: #d6f5ff;
 }
 
 .dark {
@@ -22,6 +25,7 @@
   --brand-canvas: #181c23;
   --brand-card: #262a31;
   --brand-ink: #ffffff;
+  --brand-tag-hover: #353a42;
 }
 
 html {
@@ -48,12 +52,7 @@ html {
   width: 240px;
   height: 180px;
   transform: translateX(33.3333%);
-  background-image: conic-gradient(
-    from 180deg,
-    #bae6fd,
-    #bfdbfe,
-    rgba(191, 219, 254, 0)
-  );
+  background-image: conic-gradient(from 180deg, #edfbff, #d6f5ff, transparent);
 }
 @media (min-width: 1024px) {
   .page-title-glow::before {
@@ -62,16 +61,11 @@ html {
 }
 .dark .page-title-glow::before {
   opacity: 0.1;
-  background-image: linear-gradient(to bottom right, transparent, #1d4ed8);
+  background-image: linear-gradient(to bottom right, transparent, #0869c5);
 }
 .dark .page-title-glow::after {
   opacity: 0.4;
-  background-image: conic-gradient(
-    from 180deg,
-    #0c4a6e,
-    #0141ff,
-    rgba(1, 65, 255, 0)
-  );
+  background-image: conic-gradient(from 180deg, #181c23, #0869c5, transparent);
 }
 
 /* KaTeX 스타일 커스텀 */
@@ -125,7 +119,7 @@ html {
     left: 0;
     width: 100%;
     height: 3px;
-    background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+    background: linear-gradient(90deg, #0869c5, #1ebbff);
     z-index: 9999;
     transform-origin: left;
   }

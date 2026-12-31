@@ -19,7 +19,7 @@ export default function ReadingBook({ book }: Props) {
       href={book.url}
     >
       <div className="relative h-full w-full">
-        <div className="absolute bottom-0 left-0 h-[140px] w-full bg-blue-100 dark:bg-blue-950" />
+        <div className="absolute bottom-0 left-0 h-[140px] w-full bg-brand-tag dark:bg-brand-card" />
         <div className="absolute top-2 flex w-full items-center justify-center">
           <div className="flex w-[720px]">
             <div className="relative flex h-[416px] min-w-[280px] border border-black dark:border-white">

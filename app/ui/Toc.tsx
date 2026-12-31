@@ -88,7 +88,7 @@ export default function Toc({ headers }: Props) {
         <h2 className="mb-3 text-sm font-semibold leading-6 text-gray-700 dark:text-white">
           On this page
         </h2>
-        <hr className="mb-4 h-1 w-10 border-0 bg-brand-strong dark:bg-blue-500" />
+        <hr className="mb-4 h-1 w-10 border-0 bg-brand-link" />
         <ul
           className="flex flex-col gap-0.5 overflow-y-auto"
           ref={headingsList}
