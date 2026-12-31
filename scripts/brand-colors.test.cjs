@@ -5,7 +5,8 @@ const { readFileSync } = require('node:fs')
 const read = (name) => readFileSync(name, 'utf8')
 const block = (css, selector) => {
   const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-  const match = css.match(new RegExp(`${escaped}\\s*\\{([^}]*)\\}`))
+  const matches = [...css.matchAll(new RegExp(`(?:^|\\n)[ \\t]*${escaped}\\s*\\{([^}]*)\\}`, 'g'))]
+  const match = matches.at(-1)
   assert.ok(match, `missing ${selector}`)
   return match[1]
 }
@@ -49,8 +50,16 @@ test('tag hover uses approved theme colors with AA contrast', () => {
 })
 
 test('selected tags remain visibly distinguishable', () => {
-  assert.match(read('app/ui/Badge.tsx'), /name === param[\s\S]*?\? '[^']*underline/)
-  assert.match(read('app/ui/TagLink.tsx'), /data-\[active=true\]:underline(?:\s|$)/)
+  const badge = read('app/ui/Badge.tsx')
+  const choices = badge.match(/name === param\s*\? '([^']*)'\s*: '([^']*)'/)
+  assert.ok(choices)
+  assert.ok(choices[1].split(/\s+/).includes('underline'))
+  assert.ok(!choices[2].split(/\s+/).includes('underline'))
+  const tag = read('app/ui/TagLink.tsx')
+  assert.match(tag, /data-\[active=true\]:underline(?:\s|$)/)
+  const classes = tag.match(/className=\{`([^`]+)/)
+  assert.ok(classes)
+  assert.ok(!classes[1].split(/\s+/).includes('underline'))
 })
 
 test('blue accents use the approved palette', () => {
@@ -59,6 +68,13 @@ test('blue accents use the approved palette', () => {
   for (const file of files.slice(0, 3)) assert.match(read(file), /\bbg-brand-link\b/, file)
   assert.match(read('app/ui/NotFoundScreen.tsx'), /\bhover:bg-brand-strong-hover\b/)
   assert.equal(color(block(read('app/globals.css'), '@theme inline'), '--color-brand-strong-hover'), '0d5a9b')
-  assert.match(read('app/ui/books/ReadingBook.tsx'), /\bbg-brand-tag\b/)
+  assert.match(read('app/ui/books/ReadingBook.tsx'), /\bbg-brand-tag\s+dark:bg-brand-card\b/)
+  assert.match(read('app/ui/ProgressBar.tsx'), /\bbg-brand-tag\s+dark:bg-brand-card\b/)
+  assert.match(read('app/ui/NotFoundScreen.tsx'), /\bfocus:ring-brand-link\b/)
+  const css = read('app/globals.css')
+  assert.match(block(css, '.page-title-glow::after'), /#edfbff[\s\S]*#d6f5ff[\s\S]*transparent/i)
+  assert.match(block(css, '.dark .page-title-glow::before'), /transparent,\s*#0869c5/i)
+  assert.match(block(css, '.dark .page-title-glow::after'), /#181c23[\s\S]*#0869c5[\s\S]*transparent/i)
+  assert.match(block(css, '.scroll-progress'), /#0869c5[\s\S]*#1ebbff/i)
   assert.doesNotMatch(read('app/globals.css'), /#(?:bae6fd|bfdbfe|1d4ed8|0c4a6e|0141ff|3b82f6|8b5cf6)\b/i)
 })
